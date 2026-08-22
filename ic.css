@@ -1,0 +1,378 @@
+/* =========================================
+   TOKENY - JASNY MOTYW (Domyślny)
+   ========================================= */
+:root {
+    /* Dynamiczne zmienne dla ikon (modyfikowane z poziomu JS) */
+    --normal-color-start: #575757;
+    --normal-color-end: #151515;
+    --glass-color-start: #e3e3e599;
+    --glass-color-end: #bbbbc099;
+    --icon-shadow: rgba(0, 0, 0, 0.25);
+    --icon-shadow-blur: 8px;
+    --icon-shadow-offset-x: 0px;
+    --icon-shadow-offset-y: 6px;
+
+    /* Tokeny UI (Tło, tekst, obramowania) */
+    --bg-body: #ffffff;
+    --bg-panel: #f5f5f5;
+    --bg-tile: #ffffff;
+    --text-main: #333333;
+    --text-muted: #555555;
+    --border-color: #dee2e6;
+    --border-color-hover: #e0e0e0;
+
+    /* Elementy formularza i przyciski */
+    --btn-bg: var(--glass-color-start);
+    --btn-bg-hover: #eee;
+    --btn-text: #333333;
+    --btn-text-hover: #151515;
+    --track-bg: linear-gradient(90deg, #575757, #bbbbc0);
+    --thumb-bg: #ffffff;
+    --thumb-border: #3c3c3c;
+    --border-radius: 0px;
+    --font: "JetBrains Mono", "Share Tech Mono", monaco, courier;
+    --bg: #ccc;
+    /* Cienie */
+    --box-shadow-hover: rgba(32, 32, 32, 0.2) 0px 0px 0px 1px, rgba(0, 0, 0, 0.325) 0px 2px 3px -0.5px,
+        rgba(255, 255, 255, 0.04) 0px 0.5px 0px inset;
+    --thumb-shadow: rgba(0, 0, 0, 0.3) 0px 1px 2px 0px, rgba(78, 78, 78, 0.185) 0px 2px 6px 2px;
+
+    /* OPTYMALIZACJA ANIMACJI: Rozdzielenie na dwie zmienne */
+    /* Zmiana motywu: animujemy TYLKO kolory (lekkie) */
+    --transition-theme:
+        background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    /* Interakcje (hover): animujemy cienie i ruch */
+    --transition-hover:
+        transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --inset-shadow: inset rgba(78, 78, 78, 0.185) 0px 2px 6px 2px, inset rgba(0, 0, 0, 0.3) 0px 1px 2px 0px;
+}
+
+/* Tymczasowe blokowanie animacji przy zmianie motywu */
+:root.theme-switching,
+:root.theme-switching *,
+:root.theme-switching *::before,
+:root.theme-switching *::after {
+    transition: 0s !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+}
+
+/* =========================================
+   TOKENY - CIEMNY MOTYW (Dark Mode)
+   ========================================= */
+[data-theme="dark"] {
+    --bg-body: #1a1a1a;
+    --bg-panel: #2e2e2e;
+    --bg-tile: #252525;
+    --text-main: #f5f5f5;
+    --text-muted: #aaaaaa;
+    --border-color: #2a2a2a;
+    --border-color-hover: #555555;
+    --bg: #111;
+    --btn-bg: #333333;
+    --btn-bg-hover: #3c3c3c;
+    /* Przykładowy akcent kolorystyczny na hover */
+    --btn-text: #f5f5f5;
+    --btn-text-hover: #ffffff;
+
+    --thumb-bg: #252525;
+    --thumb-border: #3c3c3c;
+
+    --box-shadow-hover: rgba(32, 32, 32, 0.2) 0px 0px 0px 1px, rgba(0, 0, 0, 0.325) 0px 2px 3px -0.5px,
+        rgba(255, 255, 255, 0.04) 0px 0.5px 0px inset;
+    --thumb-shadow: rgba(32, 32, 32, 0.4) 0px 0px 0px 2px, rgba(0, 0, 0, 0.65) 0px 4px 6px -1px,
+        rgba(255, 255, 255, 0.08) 0px 1px 0px inset;
+    --thumb-inset-shadow: inset 0px 0px 0px 2px rgba(32, 32, 32, 0.4), inset 0px 4px 6px -1px rgba(0, 0, 0, 0.65), inset 0px 1px 0px rgba(255, 255, 255, 0.08);
+
+}
+
+/* =========================================
+   STYLOAWANIE ELEMENTÓW
+   ========================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border-radius: 0 !important;
+    -webkit-border-radius: 0 !important;
+    -moz-border-radius: 0 !important;
+    -ms-border-radius: 0 !important;
+    -o-border-radius: 0 !important;
+    user-select: none;
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    transition: var(--transition-theme);
+    font-family: var(--font);
+}
+
+.panel-container {
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: var(--font);
+}
+
+/* Panel sterowania */
+.controls {
+    display: flex;
+    gap: 15px;
+    background-color: var(--bg-panel);
+    padding: 15px 20px;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+    margin-bottom: 20px;
+    align-items: center;
+    transition: var(--transition-theme);
+    box-shadow: var(--thumb-shadow);
+    position: sticky;
+    top: 0;
+    z-index: 99999;
+    justify-content: space-between;
+    flex-direction: row;
+    -webkit-border-radius: var(--border-radius);
+    -moz-border-radius: var(--border-radius);
+    -ms-border-radius: var(--border-radius);
+    -o-border-radius: var(--border-radius);
+}
+
+.controls label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: var(--transition-theme);
+}
+
+.controls input[type="color"] {
+    cursor: pointer;
+    border: none;
+    width: 35px;
+    height: 30px;
+    padding: 0;
+    background: transparent;
+}
+
+/* Suwaki */
+.controls input[type="range"] {
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    width: 120px;
+    height: 18px;
+    background: transparent;
+}
+
+.controls input[type="range"]::-webkit-slider-runnable-track {
+    height: 5px;
+    background: var(--track-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    transition: var(--transition-theme);
+    -webkit-border-radius: var(--border-radius);
+    -moz-border-radius: var(--border-radius);
+    -ms-border-radius: var(--border-radius);
+    -o-border-radius: var(--border-radius);
+}
+
+.controls input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: -6px;
+    background: var(--thumb-bg);
+    border: 2px solid var(--thumb-border);
+    border-radius: var(--border-radius);
+    box-shadow: var(--thumb-shadow);
+    transition: var(--transition-theme), var(--transition-hover);
+    -webkit-border-radius: var(--border-radius);
+    -moz-border-radius: var(--border-radius);
+    -ms-border-radius: var(--border-radius);
+    -o-border-radius: var(--border-radius);
+}
+
+/* Zgodność dla Firefoxa */
+.controls input[type="range"]::-moz-range-track {
+    height: 5px;
+    background: var(--track-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    transition: var(--transition-theme);
+    -webkit-border-radius: var(--border-radius);
+    -moz-border-radius: var(--border-radius);
+    -ms-border-radius: var(--border-radius);
+    -o-border-radius: var(--border-radius);
+}
+
+.controls input[type="range"]::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    background: var(--thumb-bg);
+    border: 2px solid var(--thumb-border);
+    border-radius: var(--border-radius);
+    box-shadow: var(--thumb-shadow);
+    transition: var(--transition-theme), var(--transition-hover);
+    -webkit-border-radius: var(--border-radius);
+    -moz-border-radius: var(--border-radius);
+    -ms-border-radius: var(--border-radius);
+    -o-border-radius: var(--border-radius);
+}
+
+.controls input[type="range"]:hover::-webkit-slider-thumb,
+.controls input[type="range"]:focus-visible::-webkit-slider-thumb {
+    background: var(--border-color-hover);
+    border-color: var(--text-main);
+}
+
+.controls input[type="range"]:focus-visible {
+    outline: 2px solid var(--thumb-border);
+    outline-offset: 3px;
+}
+
+/* Siatka kafelków */
+.icon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.125rem;
+    margin-top: 20px;
+    box-shadow: var(--inset-shadow);
+    padding: 0.125rem;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg);
+}
+
+/* Wygląd pojedynczego kafelka */
+.tile {
+    background-color: var(--bg-tile);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 20px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-theme), var(--transition-hover);
+    box-shadow: var(--thumb-shadow);
+}
+
+.tile:hover {
+    background-color: var(--btn-bg-hover);
+}
+
+/* Kontener na sam kod SVG */
+.tile-svg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 12px;
+    color: var(--text-main);
+    transition: var(--transition-theme);
+}
+
+.tile-svg svg {
+    filter: drop-shadow(var(--icon-shadow-offset-x) var(--icon-shadow-offset-y) var(--icon-shadow-blur) var(--icon-shadow));
+    /* Wymuszone wyłączenie animacji dla filtra SVG eliminuje zacinanie się przeglądarki */
+    transition: none !important;
+}
+
+.tile-name {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+    word-break: break-word;
+    margin-bottom: 10px;
+    transition: var(--transition-theme);
+}
+
+/* Kontener przycisków */
+.tile-actions {
+    display: flex;
+    gap: 0.125rem;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: auto;
+    box-shadow: var(--inset-shadow);
+    padding: 0.125rem;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg);
+}
+
+/* Style przycisków do kopiowania */
+.tile-actions button {
+    flex: 1;
+    padding: 6px 4px;
+    font-size: 11px;
+    cursor: pointer;
+    background-color: var(--bg-panel);
+    color: var(--btn-text);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    transition: var(--transition-theme), var(--transition-hover);
+    -webkit-border-radius: var(--border-radius);
+    -moz-border-radius: var(--border-radius);
+    -ms-border-radius: var(--border-radius);
+    -o-border-radius: var(--border-radius);
+    font-family: var(--font);
+    font-weight: 600;
+    text-transform: uppercase;
+    box-shadow: var(--thumb-shadow);
+}
+
+.tile-actions button:hover {
+    background-color: var(--btn-bg-hover);
+    color: var(--btn-text-hover);
+}
+
+.theme-btn {
+    padding: 8px 16px;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-tile);
+    font-family: var(--font);
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: var(--transition-theme), var(--transition-hover);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: var(--thumb-shadow);
+    width: 80px;
+    justify-content: center;
+}
+
+.theme-btn:hover {
+    background-color: var(--border-color-hover);
+    box-shadow: var(--thumb-shadow);
+}
+
+.bg-container {
+    display: flex;
+    justify-content: center;
+    box-shadow: var(--inset-shadow);
+    padding: 0.125rem;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg);
+}
